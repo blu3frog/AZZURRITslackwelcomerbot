@@ -18,3 +18,16 @@ const app = new App({
     await app.start(process.env.PORT || 3000);
     app.logger.info('your slack bot is running')
 })();
+app.message(/^(chad|goat).*/, async ({ context, say }) => {
+  
+  const name = context.matches[0];
+
+  await say(`I am the ${name}, you are not`);
+});
+app.command('/uppercase', async ({ command, ack, respond}) => {
+  
+  await ack();
+
+  await respond (command.text.toUpperCase() || 'write something after `/uppercase`');
+
+});
