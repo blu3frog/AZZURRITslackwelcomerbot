@@ -22,7 +22,7 @@ app.message(/^(chad|goat).*/, async ({ context, say }) => {
   
   const name = context.matches[0];
 
-  await say(`I am the ${name}, you are not`);
+  await say(`I am the ${name}`);
 });
 app.command('/uppercase', async ({ command, ack, respond}) => {
   
